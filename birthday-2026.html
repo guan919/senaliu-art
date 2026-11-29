@@ -7,6 +7,7 @@
   <meta name="description" content="2026 年 11 月 29 日的生日蛋糕和蜡烛。">
   <meta name="theme-color" content="#09262a">
   <title>CHENG · 2026 生日</title>
+  <link rel="stylesheet" href="tarot-card.css">
   <style>
     :root {
       color-scheme: dark;
@@ -84,7 +85,7 @@
       transition: filter .72s ease;
     }
 
-    .stage.is-out .cake img { filter: brightness(.68) saturate(.86); }
+    .stage.is-out .cake img { filter: brightness(.56) saturate(.93); }
 
     .flame {
       position: absolute;
@@ -109,6 +110,14 @@
     }
 
     .stage.is-out .flame { opacity: 0; }
+    .stage.is-relit .flame-light { animation: relight .72s cubic-bezier(.16,.73,.3,1) both; }
+
+    @keyframes relight {
+      0% { transform: scale(.15, .2); opacity: 0; }
+      27% { transform: scale(.86, 1.45); opacity: 1; }
+      58% { transform: rotate(-6deg) scaleX(1.13); }
+      100% { transform: none; }
+    }
 
     @keyframes flicker {
       from { transform: translate(-50%, -98%) rotate(-4deg) scaleY(.94); }
@@ -156,6 +165,39 @@
     .home-link span { color: var(--mint); }
     .home-link:hover { background: #041313d9; }
 
+    .wish-hint {
+      position: absolute;
+      bottom: max(clamp(1.35rem, 4.5vh, 3.25rem), calc(env(safe-area-inset-bottom) + .875rem));
+      inset-inline: var(--gutter);
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      text-shadow: 0 1px .45rem #061313, 0 0 1.15rem #061313;
+      pointer-events: none;
+      animation: wish-hint-in .7s ease-out both;
+    }
+
+    .wish-hint-lead {
+      display: block;
+      color: #fff1d2;
+      font: 600 clamp(1.15rem, 2.4vw, 1.55rem)/1.4 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+      letter-spacing: .04em;
+    }
+
+    .wish-hint-detail {
+      display: block;
+      margin-top: .25rem;
+      color: #efe7d8;
+      font-size: .9375rem;
+      text-wrap: balance;
+    }
+
+    @keyframes wish-hint-in {
+      from { opacity: 0; transform: translateY(.35rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .wish-surface {
       position: absolute;
       z-index: 1;
@@ -172,40 +214,50 @@
 
     .wish-surface:focus-visible { outline-offset: -.375rem; }
 
-    .sparks {
+    .fireworks, .celebration-flash {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       pointer-events: none;
     }
 
-    .spark {
+    .celebration-flash { mix-blend-mode: screen; }
+
+    .celebration-flash::before, .celebration-flash::after {
       position: absolute;
-      left: var(--origin-x);
-      top: var(--origin-y);
-      width: var(--size);
+      left: var(--origin-x, 50%);
+      top: var(--origin-y, 20%);
+      width: clamp(15rem, 72vmin, 42rem);
       aspect-ratio: 1;
+      content: "";
       border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 .45rem currentColor;
       opacity: 0;
-      animation: scatter var(--duration) cubic-bezier(.17, .65, .22, 1) var(--delay) both;
     }
 
-    .spark:nth-child(6n) {
-      width: calc(var(--size) * 1.65);
-      border-radius: 0;
-      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    .celebration-flash::before {
+      background: radial-gradient(circle, #fff9cebd, #eda84f62 23%, #9be6d322 47%, transparent 68%);
     }
 
-    @keyframes scatter {
-      from { transform: translate(0, 0) scale(.2); opacity: 0; }
-      12% { opacity: 1; }
-      65% {
-        transform: translate(calc(var(--x) * .84), calc(var(--y) * .84)) scale(.95);
-        opacity: .9;
-      }
-      to { transform: translate(var(--x), var(--y)) scale(.28); opacity: 0; }
+    .celebration-flash::after {
+      border: 1px solid #ffe0a4;
+      box-shadow: 0 0 1.4rem #ebad54a1, inset 0 0 1rem #fef3cc55;
+    }
+
+    .stage.is-out .celebration-flash::before { animation: flare 1.35s ease-out both; }
+    .stage.is-out .celebration-flash::after { animation: ripple 1.3s cubic-bezier(.17,.72,.22,1) both; }
+
+    @keyframes flare {
+      0% { transform: translate(-50%, -50%) scale(.13); opacity: 0; }
+      17% { opacity: .88; }
+      100% { transform: translate(-50%, -50%) scale(1.13); opacity: 0; }
+    }
+
+    @keyframes ripple {
+      0% { transform: translate(-50%, -50%) scale(.04); opacity: 0; }
+      15% { opacity: .85; }
+      100% { transform: translate(-50%, -50%) scale(1.23); opacity: 0; }
     }
 
     .birthday-greeting {
@@ -219,9 +271,22 @@
       font: italic 400 clamp(2rem, min(10.8vw, 10vh), 6.25rem)/1 Georgia, serif;
       letter-spacing: -.035em;
       text-align: center;
-      text-shadow: 0 .15rem 1.15rem #081b1c, 0 0 2.2rem #ffbf6d6c;
       pointer-events: none;
-      animation: reveal-greeting .64s ease-out .26s both;
+      animation: greeting-cycle var(--celebration-duration) ease-out both;
+    }
+
+    .birthday-greeting span { text-shadow: 0 .15rem 1.15rem #081b1c, 0 0 2.2rem #ffbf6d6c; }
+
+    @supports (background-clip: text) {
+      .birthday-greeting span {
+        color: transparent;
+        background: linear-gradient(116deg, #bd7933 0%, #f6d481 30%, #fffbe7 43%, #fff1b9 49%, #d28c3f 64%, #fff1bc 83%);
+        background-size: 240% 100%;
+        background-clip: text;
+        text-shadow: none;
+        filter: drop-shadow(0 .15rem .45rem #071516) drop-shadow(0 0 .85rem #e7a64a7d);
+        animation: gild 2.5s ease-in-out 2;
+      }
     }
 
     .birthday-greeting::before, .birthday-greeting::after {
@@ -236,9 +301,175 @@
     .birthday-greeting::before { left: -.25em; top: .05em; }
     .birthday-greeting::after { right: -.26em; bottom: .02em; }
 
-    @keyframes reveal-greeting {
-      from { transform: translateY(.45rem) scale(.98); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
+    @keyframes greeting-cycle {
+      0%, 5% { transform: translateY(.9rem) scale(.96); opacity: 0; }
+      19%, 80% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-.4rem) scale(.985); opacity: 0; }
+    }
+
+    @keyframes gild {
+      from { background-position: 100% 0; }
+      to { background-position: 0 0; }
+    }
+
+    .stage.is-revealing-card .birthday-greeting { animation: greeting-exit .48s ease both; }
+
+    @keyframes greeting-exit {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-.7rem); opacity: 0; }
+    }
+
+    .tarot-reveal {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 1rem clamp(1.1rem, 4vw, 4rem) 1.75rem;
+      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+      border: 0;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      background: transparent;
+      color: var(--cream);
+    }
+
+    .tarot-reveal[open] {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+
+    .tarot-reveal::backdrop {
+      background: radial-gradient(ellipse at 31% 43%, #292039ad, #0b0a15dc 73%);
+      animation: reveal-backdrop .85s ease both;
+    }
+
+    .reveal-toolbar {
+      position: sticky;
+      z-index: 4;
+      top: 0;
+      display: flex;
+      flex-shrink: 0;
+      justify-content: flex-end;
+      margin: 0;
+      pointer-events: none;
+    }
+
+    .reveal-close {
+      min-height: 2.75rem;
+      padding: .5rem 1rem;
+      border: 1px solid #efc98c70;
+      border-radius: 99px;
+      background: #151220e8;
+      color: var(--cream);
+      font: inherit;
+      font-size: .875rem;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .reveal-close:hover { background: #292239; }
+
+    .tarot-mount {
+      display: grid;
+      min-width: 0;
+      place-items: center;
+      margin-block: auto;
+    }
+
+    .tarot-open-page { color: #f8dc9e; text-underline-offset: .28em; }
+
+    .tarot-reveal .tarot-layout { --card-width: min(24rem, 33vw, 46vh); }
+
+    .tarot-reveal .fireworks {
+      position: fixed;
+      z-index: 3;
+      opacity: .76;
+    }
+
+    .tarot-reveal[open] .perspective {
+      animation: tarot-entrance 1.34s cubic-bezier(.16,.72,.19,1) both;
+    }
+
+    .tarot-reveal[open] .card-display::before {
+      position: absolute;
+      top: calc(var(--card-width) * .805);
+      left: 50%;
+      width: calc(var(--card-width) * 1.78);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      content: "";
+      background: conic-gradient(from 50deg, transparent 3%, #ffe3a7c0 19%, #91edda80 30%, transparent 43%, #d9b3ff9e 60%, #ffdc97b8 76%, transparent 94%);
+      mask-image: radial-gradient(circle, transparent 60%, #000 65% 67%, transparent 70%);
+      pointer-events: none;
+      animation: tarot-ring 1.7s ease-out both;
+    }
+
+    .tarot-reveal[open] .card-copy,
+    .tarot-reveal[open] .download-poster {
+      animation: tarot-caption .68s ease-out .62s both;
+    }
+
+    @keyframes reveal-backdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes tarot-entrance {
+      0% {
+        transform: perspective(1050px) translateY(4.75rem) rotateX(24deg) rotateY(-88deg) scale(.46);
+        filter: brightness(2) blur(4px);
+        opacity: 0;
+      }
+      46% {
+        transform: perspective(1050px) translateY(-.55rem) rotateX(-4deg) rotateY(22deg) scale(1.055);
+        filter: brightness(1.35);
+        opacity: 1;
+      }
+      78% { transform: perspective(1050px) rotateY(-6deg) scale(1.01); }
+      100% { transform: none; filter: none; opacity: 1; }
+    }
+
+    @keyframes tarot-ring {
+      0% { transform: translate(-50%, -50%) rotate(-34deg) scale(.55); opacity: 0; }
+      40% { opacity: .9; }
+      100% { transform: translate(-50%, -50%) rotate(105deg) scale(1.24); opacity: 0; }
+    }
+
+    @keyframes tarot-caption {
+      from { transform: translateY(.55rem); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 46rem) {
+      .tarot-reveal .tarot-layout { --card-width: min(19rem, 72vw, 48vh); }
+
+      .reveal-close {
+        position: relative;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+      }
+
+      .reveal-close-label { display: none; }
+
+      .reveal-close::before, .reveal-close::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 1.05rem;
+        height: 2px;
+        border-radius: 1px;
+        background: currentColor;
+        content: "";
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+
+      .reveal-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
     }
 
     .sr-only {
@@ -253,7 +484,14 @@
 
     @media (prefers-reduced-motion: reduce) {
       .cake img, .flame { transition: none; }
-      .flame, .stage.is-out .smoke, .spark, .birthday-greeting { animation: none; }
+      .flame, .stage.is-out .smoke, .stage.is-relit .flame-light,
+      .stage.is-out .celebration-flash::before, .stage.is-out .celebration-flash::after,
+      .birthday-greeting, .birthday-greeting span { animation: none; }
+      .tarot-reveal::backdrop, .tarot-reveal[open] .perspective,
+      .tarot-reveal[open] .card-copy, .tarot-reveal[open] .download-poster { animation: none; }
+      .tarot-reveal[open] .card-display::before { content: none; }
+      .stage.is-revealing-card .birthday-greeting { opacity: 0; animation: none; }
+      .wish-hint { animation: none; }
     }
   </style>
 </head>
@@ -270,23 +508,78 @@
     <a class="home-link" href="home.html" aria-label="返回 CHENG 原首页">
       <span aria-hidden="true">✦</span> CHENG
     </a>
-    <div class="sparks" id="birthday-sparks" aria-hidden="true"></div>
-    <h1 class="birthday-greeting" id="birthday-greeting" lang="en" hidden>Happy Birthday</h1>
-    <button class="wish-surface" id="wish-surface" type="button" aria-label="轻点画面吹蜡烛" aria-controls="birthday-cake birthday-greeting" hidden></button>
+    <div class="celebration-flash" aria-hidden="true"></div>
+    <canvas class="fireworks" id="birthday-fireworks" aria-hidden="true"></canvas>
+    <h1 class="birthday-greeting" id="birthday-greeting" lang="en" hidden><span>Happy Birthday</span></h1>
+    <p class="wish-hint" id="wish-hint" hidden>
+      <span class="wish-hint-lead">先悄悄许个愿吧。</span>
+      <span class="wish-hint-detail">想好了，就轻点几下画面。</span>
+    </p>
+    <button class="wish-surface" id="wish-surface" type="button" aria-label="轻点画面吹蜡烛" aria-describedby="wish-hint" aria-controls="birthday-cake birthday-greeting tarot-reveal" hidden></button>
     <p class="sr-only" id="wish-status" role="status"></p>
   </main>
+  <dialog class="tarot-reveal" id="tarot-reveal" aria-label="权杖皇后塔罗牌">
+    <form class="reveal-toolbar" method="dialog">
+      <button class="reveal-close" type="submit" aria-label="回到蛋糕" autofocus><span class="reveal-close-label">回到蛋糕</span></button>
+    </form>
+    <div class="tarot-mount" id="tarot-mount">
+      <a class="tarot-open-page" href="tarot-preview.html">打开权杖皇后</a>
+    </div>
+  </dialog>
+  <script src="tarot-card.js"></script>
   <script>
     const stage = document.getElementById('birthday-stage');
     const flame = document.getElementById('candle-flame');
     const flameLight = flame.firstElementChild;
-    const sparks = document.getElementById('birthday-sparks');
+    const fireworks = document.getElementById('birthday-fireworks');
     const greeting = document.getElementById('birthday-greeting');
     const surface = document.getElementById('wish-surface');
+    const wishHint = document.getElementById('wish-hint');
+    const wishHintLead = wishHint.querySelector('.wish-hint-lead');
+    const wishHintDetail = wishHint.querySelector('.wish-hint-detail');
     const wishStatus = document.getElementById('wish-status');
+    const tarotReveal = document.getElementById('tarot-reveal');
+    const tarotMount = document.getElementById('tarot-mount');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const tapsToExtinguish = 4;
+    const celebrationDuration = 6400;
+    const tapPrompts = [
+      ['火苗晃了，我看见了。', '再轻点一下。'],
+      ['快吹灭了。', '再来一口气。'],
+      ['我还有份惊喜给你。', '最后，轻点一下。'],
+    ];
     let taps = 0;
     let gust;
+
+    function setWishHint([lead, detail]) {
+      wishHintLead.textContent = lead;
+      wishHintDetail.textContent = detail;
+    }
+
+    async function prepareTarot() {
+      const response = await fetch('tarot-preview.html');
+      if (!response.ok) return;
+
+      const preview = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const layout = preview.querySelector('.tarot-layout');
+      if (!layout) return;
+
+      const card = document.importNode(layout, true);
+      bindTarotTilt(card);
+      tarotMount.replaceChildren(card);
+    }
+
+    function showTarot() {
+      stage.classList.add('is-revealing-card');
+      tarotReveal.prepend(fireworks);
+      tarotReveal.showModal();
+      tarotReveal.scrollTop = 0;
+    }
+
+    tarotReveal.addEventListener('close', () => {
+      greeting.before(fireworks);
+      wishHint.hidden = stage.classList.contains('is-out');
+    });
 
     function swayFlame(strength) {
       flameLight.style.opacity = 1 - .08 * strength;
@@ -304,61 +597,172 @@
       ], { duration: 430 + strength * 120, easing: 'ease-out' });
     }
 
-    function scatterSparks() {
-      const field = sparks.getBoundingClientRect();
+    function playFireworks() {
+      const context = fireworks.getContext('2d');
+      if (!context) return;
+
+      const field = fireworks.getBoundingClientRect();
       const wick = flame.getBoundingClientRect();
-      const radius = Math.min(field.width * .47, field.height * .47);
-      const colors = ['#ffda91', '#ffebbb', '#fff5d9', '#a5e4d7'];
-      const particles = document.createDocumentFragment();
+      const wickX = wick.left + wick.width / 2 - field.left;
+      const wickY = wick.bottom - field.top;
+      const { width, height } = field;
+      const scale = Math.min(window.devicePixelRatio || 1, 2);
+      const spread = Math.min(width, height);
+      const gold = ['#ffb853', '#ffdc8b', '#fff4c6', '#fffbed'];
+      const prism = ['#84fff0', '#aff7e9', '#bc9dff', '#ffbade', '#ffe4a2'];
+      const palette = [...gold, ...prism];
+      const gravity = spread * .22;
+      const cues = [
+        { at: 80, x: wickX, y: wickY, colors: gold, power: 1.2 },
+        { at: 470, x: width * .19, y: height * .25, colors: prism, power: .95 },
+        { at: 780, x: width * .83, y: height * .32, colors: gold, power: 1.1 },
+        { at: 1370, x: width * .48, y: height * .44, colors: prism, power: 1.15 },
+        { at: 2170, x: width * .20, y: height * .55, colors: gold, power: .96 },
+        { at: 2820, x: width * .79, y: height * .51, colors: prism, power: 1.05 },
+        { at: 3450, x: width * .52, y: height * .31, colors: gold, power: 1.26 },
+      ];
+      const embers = [];
+      const foil = Array.from({ length: 92 }, (_, index) => ({
+        x: Math.random() * width,
+        y: -10 - Math.random() * height * .24,
+        speed: height * (.24 + Math.random() * .18),
+        size: 3 + Math.random() * 6,
+        phase: Math.random() * Math.PI * 2,
+        at: 320 + Math.random() * 2440,
+        life: 2350 + Math.random() * 1150,
+        color: palette[index % palette.length],
+      }));
 
-      sparks.style.setProperty('--origin-x', `${wick.left + wick.width / 2 - field.left}px`);
-      sparks.style.setProperty('--origin-y', `${wick.bottom - field.top}px`);
+      stage.style.setProperty('--origin-x', `${wickX}px`);
+      stage.style.setProperty('--origin-y', `${wickY}px`);
+      fireworks.width = Math.round(width * scale);
+      fireworks.height = Math.round(height * scale);
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.lineCap = 'round';
 
-      for (let index = 0; index < 56; index += 1) {
-        const spark = document.createElement('span');
-        const angle = Math.random() * 2 * Math.PI;
-        const distance = radius * (.24 + .76 * Math.sqrt(Math.random()));
-
-        spark.className = 'spark';
-        spark.style.color = colors[index % colors.length];
-        spark.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
-        spark.style.setProperty('--y', `${Math.sin(angle) * distance * .75}px`);
-        spark.style.setProperty('--size', `${2.5 + Math.random() * 6}px`);
-        spark.style.setProperty('--duration', `${1350 + Math.random() * 950}ms`);
-        spark.style.setProperty('--delay', `${Math.random() * 340}ms`);
-        particles.appendChild(spark);
+      function launch(cue) {
+        for (let index = 0; index < 72; index += 1) {
+          const angle = (index + Math.random()) / 72 * Math.PI * 2;
+          const speed = spread * (.22 + Math.random() * .48) * cue.power;
+          embers.push({
+            x: cue.x, y: cue.y, at: cue.at,
+            vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+            color: cue.colors[index % cue.colors.length],
+            life: 1030 + Math.random() * 1190,
+            size: .8 + Math.random() * 1.5,
+            star: index % 9 === 0,
+          });
+        }
       }
 
-      sparks.replaceChildren(particles);
+      function emberTravel(time) {
+        return (1 - Math.exp(-1.5 * time)) / 1.5;
+      }
+
+      function drawEmber(ember, elapsed) {
+        const age = (elapsed - ember.at) / 1000;
+        const progress = age * 1000 / ember.life;
+        if (progress < 0 || progress >= 1) return;
+
+        const trailAge = Math.max(0, age - .105);
+        const travel = emberTravel(age);
+        const trailTravel = emberTravel(trailAge);
+        const x = ember.x + ember.vx * travel;
+        const y = ember.y + ember.vy * travel + gravity * age ** 2;
+        const trailX = ember.x + ember.vx * trailTravel;
+        const trailY = ember.y + ember.vy * trailTravel + gravity * trailAge ** 2;
+        const brightness = Math.min(1, age * 17) * (1 - progress) ** .68;
+
+        context.globalAlpha = brightness * .6;
+        context.strokeStyle = ember.color;
+        context.lineWidth = ember.size;
+        context.beginPath();
+        context.moveTo(trailX, trailY);
+        context.lineTo(x, y);
+        context.stroke();
+        context.globalAlpha = brightness;
+        context.fillStyle = ember.color;
+        context.fillRect(x - ember.size / 2, y - ember.size / 2, ember.size, ember.size);
+        if (ember.star) {
+          const starSize = ember.size * (2.2 + Math.sin(age * 19));
+          context.fillRect(x - starSize, y - .35, starSize * 2, .7);
+          context.fillRect(x - .35, y - starSize, .7, starSize * 2);
+        }
+      }
+
+      function drawFoil(flake, elapsed) {
+        const age = (elapsed - flake.at) / 1000;
+        const progress = age * 1000 / flake.life;
+        if (progress < 0 || progress >= 1) return;
+
+        const spin = flake.phase + age * 4;
+        context.save();
+        context.translate(flake.x + Math.sin(spin * .46) * 24, flake.y + flake.speed * age);
+        context.rotate(spin * .78);
+        context.scale(.22 + .78 * Math.abs(Math.cos(spin)), 1);
+        context.globalAlpha = Math.min(1, age * 4, (1 - progress) * 4) * .85;
+        context.fillStyle = Math.sin(spin) > .61 ? '#fff6d2' : flake.color;
+        context.fillRect(-flake.size / 2, -flake.size / 3, flake.size, flake.size * .65);
+        context.restore();
+      }
+
+      const started = performance.now();
+      let nextCue = 0;
+      let frame = requestAnimationFrame(render);
+
+      function render(now) {
+        const elapsed = now - started;
+        context.clearRect(0, 0, width, height);
+        if (elapsed >= celebrationDuration) return;
+
+        while (nextCue < cues.length && cues[nextCue].at <= elapsed) {
+          launch(cues[nextCue]);
+          nextCue += 1;
+        }
+
+        context.globalCompositeOperation = 'lighter';
+        for (const ember of embers) drawEmber(ember, elapsed);
+        context.globalCompositeOperation = 'source-over';
+        for (const flake of foil) drawFoil(flake, elapsed);
+        context.globalAlpha = 1;
+        frame = requestAnimationFrame(render);
+      }
+
+      return () => {
+        cancelAnimationFrame(frame);
+        context.clearRect(0, 0, width, height);
+      };
     }
 
     function celebrateBirthday() {
+      stage.style.setProperty('--celebration-duration', `${celebrationDuration}ms`);
+      stage.classList.remove('is-relit');
       stage.classList.add('is-out');
+      wishHint.hidden = true;
       greeting.hidden = false;
       wishStatus.textContent = '蜡烛熄灭了。生日快乐！';
       surface.setAttribute('aria-disabled', 'true');
 
       const playMotion = !reduceMotion.matches;
-      if (playMotion) scatterSparks();
+      const stopFireworks = playMotion ? playFireworks() : null;
+      setTimeout(showTarot, playMotion ? 1480 : 650);
       setTimeout(() => {
-        sparks.replaceChildren();
-        surface.setAttribute('aria-label', '轻点画面再点亮蜡烛');
+        stopFireworks?.();
+        gust?.cancel();
+        taps = 0;
+        greeting.hidden = true;
+        stage.classList.remove('is-revealing-card');
+        flameLight.style.opacity = '';
+        stage.classList.replace('is-out', 'is-relit');
         surface.removeAttribute('aria-disabled');
-      }, playMotion ? 2750 : 850);
+        setWishHint(['我又把蜡烛点好了。', '想再许个愿，就轻点几下。']);
+        wishHint.hidden = tarotReveal.open;
+        wishStatus.textContent = '蜡烛已重新点亮。';
+      }, playMotion ? celebrationDuration : 2200);
     }
 
     surface.addEventListener('click', () => {
       if (surface.getAttribute('aria-disabled') === 'true') return;
-
-      if (taps === tapsToExtinguish) {
-        taps = 0;
-        stage.classList.remove('is-out');
-        greeting.hidden = true;
-        flameLight.style.opacity = '';
-        surface.setAttribute('aria-label', '轻点画面吹蜡烛');
-        wishStatus.textContent = '蜡烛已点亮。';
-        return;
-      }
 
       taps += 1;
       if (taps === tapsToExtinguish) {
@@ -367,9 +771,13 @@
       }
 
       swayFlame(taps);
-      wishStatus.textContent = `已吹第 ${taps} 次。`;
+      setWishHint(tapPrompts[taps - 1]);
+      wishStatus.textContent = `已吹第 ${taps} 次。${wishHintDetail.textContent}`;
     });
 
+    // The dialog keeps a direct link to the preview if the page cannot be fetched.
+    prepareTarot().catch(() => {});
+    wishHint.hidden = false;
     surface.hidden = false;
   </script>
 </body>

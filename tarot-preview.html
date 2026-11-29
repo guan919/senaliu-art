@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#100e1b">
+  <title>权杖皇后 · 星象塔罗牌</title>
+  <link rel="stylesheet" href="tarot-card.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #100e1b;
+      color: #f5e7cf;
+      font: 1rem/1.65 var(--sans);
+    }
+
+    .studio {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      padding: clamp(1.75rem, 5vh, 4.25rem) clamp(1.2rem, 5vw, 4.5rem);
+      background: radial-gradient(ellipse at 33% 35%, #4c303b 0%, transparent 43%),
+                  radial-gradient(ellipse at 71% 63%, #1b2d3c 0%, transparent 46%),
+                  radial-gradient(ellipse at 28% 77%, #362024 0%, transparent 40%), #100e1b;
+    }
+
+    .studio::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: radial-gradient(circle at 22% 21%, #f4cf8b 0 1px, transparent 2.6px),
+                  radial-gradient(circle at 78% 28%, #c6b3f3 0 1.4px, transparent 3px),
+                  radial-gradient(circle at 75% 66%, #85edd9 0 1px, transparent 3px),
+                  radial-gradient(circle at 13% 58%, #f3cd93 0 1.2px, transparent 3px),
+                  radial-gradient(circle at 61% 9%, #f3cd93 0 .7px, transparent 2px),
+                  radial-gradient(circle at 87% 78%, #e8cbaf 0 .8px, transparent 2px),
+                  radial-gradient(circle at 28% 87%, #91dfdb 0 .95px, transparent 2px);
+      opacity: .7;
+    }
+
+    @media (max-width: 46rem) {
+      .studio {
+        padding-block: 1.65rem 2.75rem;
+        background: radial-gradient(ellipse at 50% 22%, #4c303b 0%, transparent 36%),
+                    radial-gradient(ellipse at 73% 55%, #1b2d3c 0%, transparent 46%), #100e1b;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="studio" aria-labelledby="card-title">
+    <div class="tarot-layout">
+      <div class="card-display">
+        <div class="orbital-ring" aria-hidden="true"></div>
+        <div class="shadow" aria-hidden="true"></div>
+        <div class="perspective">
+          <div class="floating-card">
+            <div class="card">
+              <div class="card-edge" aria-hidden="true"></div>
+              <div class="card-face">
+                <img class="frame-engraving" src="images/tarot/queen-of-wands-frame.jpg" width="1024" height="1536" alt="鎏金星图牌框，顶部有皇冠，两侧有太阳花权杖，底部饰有向日葵徽章。" fetchpriority="high">
+                <div class="portrait">
+                  <img src="images/tarot/portrait-color.jpg" width="1024" height="1536" alt="原首页中托腮侧望的 CHENG 人像，已经上色。" fetchpriority="high">
+                </div>
+                <div class="foil-glint" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="download-poster" href="images/tarot/queen-of-wands-poster.png" download="权杖皇后.png" aria-label="收藏这张牌，保存图片" title="保存塔罗牌图片">收藏这张牌</a>
+      </div>
+      <section class="card-copy" aria-labelledby="card-title">
+        <h1 id="card-title">权杖皇后</h1>
+        <dl class="traits">
+          <div class="trait">
+            <dt>自信有主见</dt>
+            <dd>她说得清自己想要什么，也愿意为自己的选择负责。</dd>
+          </div>
+          <div class="trait">
+            <dt>敢于行动</dt>
+            <dd>有了想法就先动手试，遇到困难就换个办法继续。</dd>
+          </div>
+          <div class="trait">
+            <dt>热情有创造力</dt>
+            <dd>碰到真心喜欢的事，她会认真投入，做出自己的风格。</dd>
+          </div>
+          <div class="trait">
+            <dt>温暖有感染力</dt>
+            <dd>她敢于站出来，也愿意为别人喝彩。</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <script src="tarot-card.js"></script>
+</body>
+</html>
