@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>CHENG · Always Right</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tiffany-blue: #0abab5;
+            --deep-blue: #0d2c40;
+            --soft-cream: #f6fffc;
+            --accent: #ffb3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 15% 20%, rgba(10,186,181,0.35), transparent 45%),
+                        radial-gradient(circle at 85% 15%, rgba(255,179,184,0.28), transparent 50%),
+                        linear-gradient(160deg, #eaffff 0%, #b4f7f1 100%);
+            font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--deep-blue);
+            padding: 2.5rem 1.5rem;
+        }
+
+        main {
+            width: min(960px, 100%);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.4rem;
+            background: rgba(246, 255, 252, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 26px;
+            box-shadow: 0 25px 60px rgba(13, 44, 64, 0.16);
+            padding: clamp(1.8rem, 4vw, 3.2rem);
+        }
+
+        .profile {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .profile img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 22px;
+            box-shadow: 0 18px 40px rgba(13, 44, 64, 0.35);
+            border: 8px solid rgba(10, 186, 181, 0.18);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', 'Source Sans 3', serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            letter-spacing: 0.02em;
+        }
+
+        .tagline {
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: rgba(13, 44, 64, 0.72);
+        }
+
+        .secret-zone {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
+            margin-top: 1.4rem;
+        }
+
+        .secret-trigger {
+            border: none;
+            background: linear-gradient(135deg, rgba(13, 44, 64, 0.92), rgba(10, 186, 181, 0.8));
+            color: var(--soft-cream);
+            font-size: 0.9rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 0.6rem 1.6rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 12px 24px rgba(13, 44, 64, 0.22);
+        }
+
+        .secret-trigger:hover,
+        .secret-trigger:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px rgba(13, 44, 64, 0.28);
+            outline: none;
+        }
+
+        .secret-form {
+            width: min(300px, 100%);
+            background: rgba(10, 186, 181, 0.08);
+            border: 1px solid rgba(13, 44, 64, 0.08);
+            border-radius: 18px;
+            padding: 0;
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: max-height 0.5s ease, opacity 0.4s ease, transform 0.4s ease, padding 0.4s ease;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .secret-form.is-open {
+            padding: 1rem 1.2rem 1.2rem;
+            max-height: 320px;
+            opacity: 1;
+            transform: translateY(0);
+            overflow: visible;
+        }
+
+        .secret-label {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+
+        .secret-controls {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .secret-controls input {
+            flex: 1;
+            border: 1px solid rgba(13, 44, 64, 0.18);
+            border-radius: 999px;
+            padding: 0.55rem 1.1rem;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.85);
+            color: var(--deep-blue);
+        }
+
+        .secret-controls button {
+            flex: 0 0 auto;
+            border: none;
+            border-radius: 999px;
+            padding: 0.55rem 1.25rem;
+            background: var(--tiffany-blue);
+            color: var(--soft-cream);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 18px rgba(10, 186, 181, 0.34);
+        }
+
+        @media (max-width: 420px) {
+            .secret-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .secret-controls button {
+                width: 100%;
+            }
+        }
+
+        .secret-controls button:hover,
+        .secret-controls button:focus-visible {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(10, 186, 181, 0.4);
+            outline: none;
+        }
+
+        .secret-hint {
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            text-align: center;
+            color: rgba(13, 44, 64, 0.78);
+            min-height: 1.1em;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 14px;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(13, 44, 64, 0.08);
+            box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.35);
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .secret-hint.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .secret-hint.is-success {
+            background: linear-gradient(135deg, rgba(10, 186, 181, 0.55), rgba(10, 186, 181, 0.32));
+            color: rgba(245, 255, 254, 0.95);
+            border-color: rgba(10, 186, 181, 0.55);
+        }
+
+        .secret-hint.is-failure {
+            background: linear-gradient(135deg, rgba(255, 179, 184, 0.65), rgba(255, 230, 233, 0.45));
+            color: rgba(102, 0, 21, 0.82);
+            border-color: rgba(255, 179, 184, 0.62);
+        }
+
+        .profile img {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            border-radius: 22px;
+            box-shadow: 0 18px 40px rgba(13, 44, 64, 0.35);
+            border: 8px solid rgba(10, 186, 181, 0.18);
+            transition: transform 0.6s ease, box-shadow 0.6s ease, filter 0.6s ease;
+            filter: blur(20px);
+        }
+
+        .profile img.revealed {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 26px 55px rgba(13, 44, 64, 0.38);
+            filter: blur(0) saturate(1.08);
+        }
+
+        .profile img.shake {
+            animation: wiggle 0.5s ease;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0); }
+            20% { transform: rotate(-3deg); }
+            40% { transform: rotate(3deg); }
+            60% { transform: rotate(-2deg); }
+            80% { transform: rotate(2deg); }
+        }
+
+        body.celebrate::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4), transparent 45%),
+                        radial-gradient(circle at 80% 25%, rgba(255, 198, 218, 0.45), transparent 47%),
+                        radial-gradient(circle at 50% 80%, rgba(10, 186, 181, 0.3), transparent 50%);
+            opacity: 0;
+            animation: celebrate 1.6s ease forwards;
+        }
+
+        @keyframes celebrate {
+            0% { opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+
+        .petal {
+            position: fixed;
+            top: -12vh;
+            width: 18px;
+            height: 28px;
+            pointer-events: none;
+            border-radius: 60% 40% 70% 30%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), transparent 65%),
+                        var(--accent);
+            filter: blur(0.2px) saturate(1.1);
+            opacity: 0.9;
+            transform-origin: center;
+            animation: petal-fall linear forwards;
+        }
+
+        .petal[data-tone="mint"] {
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), transparent 60%),
+                        rgba(10, 186, 181, 0.7);
+        }
+
+        .petal[data-tone="blush"] {
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), transparent 60%),
+                        rgba(255, 198, 218, 0.72);
+        }
+
+        .petal[data-tone="sky"] {
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.92), transparent 60%),
+                        rgba(93, 213, 218, 0.72);
+        }
+
+        @keyframes petal-fall {
+            0% {
+                transform: translate3d(var(--drift, 0px), 0, 0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% { opacity: 0.95; }
+            50% {
+                transform: translate3d(calc(var(--drift, 0px) * -1), 55vh, 0) rotate(160deg) scale(0.95);
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(var(--drift, 0px), 110vh, 0) rotate(320deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        .rules {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            justify-content: center;
+        }
+
+        .rules header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .rules h2 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .rules p {
+            font-size: 1rem;
+            color: rgba(13, 44, 64, 0.75);
+        }
+
+        .rules ol {
+            list-style: none;
+            counter-reset: rule;
+            display: grid;
+            gap: 1.1rem;
+        }
+
+        .rules li {
+            counter-increment: rule;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: start;
+            gap: 1.2rem;
+            padding: 1.1rem 1.2rem;
+            background: linear-gradient(135deg, rgba(10, 186, 181, 0.16) 0%, rgba(10, 186, 181, 0.05) 100%);
+            border-radius: 20px;
+            font-size: 1.02rem;
+            line-height: 1.6;
+            border: 1px solid rgba(13, 44, 64, 0.05);
+        }
+
+        .rules li::before {
+            content: counter(rule, decimal-leading-zero);
+            display: grid;
+            place-items: center;
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 50%;
+            background: var(--tiffany-blue);
+            color: var(--soft-cream);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-top: 0.2rem;
+        }
+
+        .rules strong {
+            font-weight: 700;
+            color: var(--deep-blue);
+        }
+
+        footer {
+            width: 100%;
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 0.4rem;
+            font-size: 0.92rem;
+            color: rgba(13, 44, 64, 0.6);
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+
+            .profile {
+                gap: 1rem;
+            }
+
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="profile">
+            <img src="https://bigc-pro.oss-cn-beijing.aliyuncs.com/wii/12.jpg" data-secret-src="https://bigc-pro.oss-cn-beijing.aliyuncs.com/wii/12.jpg" alt="CHENG 的优美肖像照片">
+            <div>
+                <h1>CHENG</h1>
+                <p class="tagline" data-default-text="Evolving brilliance · 演进中的灵感">Evolving brilliance · 演进中的灵感</p>
+                <div class="secret-zone">
+                    <button class="secret-trigger" type="button" aria-expanded="false">献上密语</button>
+                    <form class="secret-form" autocomplete="off">
+                        <label class="secret-label" for="secret-input">输入密语后可解锁 CHENG 的隐藏形象</label>
+                        <div class="secret-controls">
+                            <input id="secret-input" type="text" placeholder="输入密语..." required>
+                            <button type="submit">启程</button>
+                        </div>
+                        <p class="secret-hint" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section class="rules">
+            <header>
+                <h2>CHENG 的宇宙守则</h2>
+                <p>遵循以下规则，就能与程的灵感同步。</p>
+            </header>
+            <ol>
+                <li><strong>CHENG IS RIGHT! - 程是对的！</strong></li>
+                <li><strong>CHENG is ALWAYS RIGHT!! - 程一直是对的！</strong></li>
+                <li><strong>Even when CHENG is wrong, 1st RULE applies!!! - 就算程错了，参照第一条规则！</strong></li>
+                <li><strong>CHENG never modifies. She evolves. 程不改变主意，她在主导演进。</strong></li>
+                <li><strong>CHENG doesn't sleep. She incubates ideas. 程不睡觉，她孵化创意。</strong></li>
+                <li><strong>Argument with CHENG, and you can say goodbye to daylight for a week! 和程争论，这一周你都别想见到太阳！</strong></li>
+            </ol>
+        </section>
+        <footer>
+            © <span id="year"></span> CHENG · 灵感驱动，持续演进。
+        </footer>
+    </main>
+    <script>
+        const yearSpan = document.getElementById('year');
+        yearSpan.textContent = new Date().getFullYear();
+
+        const profileImg = document.querySelector('.profile img');
+        const trigger = document.querySelector('.secret-trigger');
+        const secretForm = document.querySelector('.secret-form');
+        const secretInput = document.getElementById('secret-input');
+        const secretHint = document.querySelector('.secret-hint');
+        const tagline = document.querySelector('.tagline');
+        const body = document.body;
+        const rulesList = document.querySelector('.rules ol');
+        const defaultRulesMarkup = rulesList?.innerHTML ?? '';
+        const masteryRules = [
+            'ALL IN · 全情投入',
+            'Laser Focus · 心无旁骛',
+            'Zero Compromise · 绝不妥协',
+            'Better than Best · 超越极致',
+            'God is in the Details · 细节决定成败',
+            'Facts over Feelings · 事实至上',
+            'Gentle but Firm · 温柔而坚定'
+        ];
+
+        const rulesHeading = document.querySelector('.rules h2');
+        const rulesSubheading = document.querySelector('.rules header p');
+        const defaultHeaderCopy = {
+            title: rulesHeading?.textContent ?? '',
+            subtitle: rulesSubheading?.textContent ?? ''
+        };
+        const masteryHeaderCopy = {
+            title: 'CHENG 的光谱信念',
+            subtitle: '你揭示了她最核心的 7 条光谱信念，谨慎持有。'
+        };
+        const applyRulesHeading = (isMastery) => {
+            if (!rulesHeading || !rulesSubheading) return;
+            const copy = isMastery ? masteryHeaderCopy : defaultHeaderCopy;
+            rulesHeading.textContent = copy.title;
+            rulesSubheading.textContent = copy.subtitle;
+        };
+
+        const renderRules = (items = null) => {
+            if (!rulesList) return;
+            if (!items) {
+                rulesList.innerHTML = defaultRulesMarkup;
+                applyRulesHeading(false);
+                return;
+            }
+            rulesList.innerHTML = items
+                .map((text) => `<li><strong>${text}</strong></li>`)
+                .join('');
+            applyRulesHeading(true);
+        };
+
+        if (profileImg) {
+            profileImg.dataset.defaultSrc = profileImg.src;
+            profileImg.addEventListener('contextmenu', (e) => e.preventDefault());
+        }
+
+        const secretPasscode = 'tiffany';
+        const wrongNotes = [
+            '密语不够闪耀，再试一次。',
+            '程说：用心点，灵感就到。',
+            '接近了，再让灵感多旋转一圈。',
+            '宇宙提示：颜色就是线索。'
+        ];
+
+        const updateHint = (message, variant = 'info') => {
+            if (!secretHint) return;
+            secretHint.textContent = message;
+            secretHint.classList.add('is-visible');
+            secretHint.classList.remove('is-success', 'is-failure');
+            if (variant === 'success') {
+                secretHint.classList.add('is-success');
+            } else if (variant === 'failure') {
+                secretHint.classList.add('is-failure');
+            }
+        };
+
+        const launchPetalShower = () => {
+            const tones = ['mint', 'blush', 'sky'];
+            const spawnPetal = () => {
+                const petal = document.createElement('span');
+                petal.className = 'petal';
+                const tone = tones[Math.floor(Math.random() * tones.length)];
+                petal.dataset.tone = tone;
+                const startLeft = Math.random() * 100;
+                const delay = Math.random() * 0.8;
+                const duration = 3.6 + Math.random() * 1.8;
+                const drift = (Math.random() - 0.5) * 160;
+                petal.style.left = `${startLeft}vw`;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+                petal.style.setProperty('--drift', `${drift}px`);
+                document.body.appendChild(petal);
+                setTimeout(() => petal.remove(), (duration + delay) * 1000);
+            };
+
+            const totalDuration = 5000;
+            const spawnInterval = 180;
+            const intervalId = setInterval(spawnPetal, spawnInterval);
+            spawnPetal();
+            setTimeout(() => clearInterval(intervalId), totalDuration);
+        };
+
+        const toggleForm = (open) => {
+            if (!secretForm || !trigger) return;
+            if (open) {
+                secretForm.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+                window.setTimeout(() => secretInput && secretInput.focus(), 220);
+            } else {
+                secretForm.classList.remove('is-open');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+        };
+
+        trigger?.addEventListener('click', () => {
+            const willOpen = !secretForm?.classList.contains('is-open');
+            toggleForm(willOpen);
+            trigger.textContent = willOpen ? '密语信道开启' : '献上密语';
+        });
+
+        secretForm?.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!secretInput || !profileImg) return;
+            const guess = secretInput.value.trim().toLowerCase();
+            if (!guess) {
+                updateHint('先输入密语，程才能听见。');
+                return;
+            }
+
+            const normalizedGuess = secretInput.value.replace(/\s+/g, '').toLowerCase();
+            const isBirthdayPass =
+                normalizedGuess === 'happybirthday' ||
+                normalizedGuess === '生日快乐' ||
+                normalizedGuess === '生日';
+
+            if (isBirthdayPass) {
+                window.location.href = 'birthday-2026.html';
+                return;
+            }
+
+            const unlocked = profileImg.dataset.unlocked === 'true';
+
+            if (guess === secretPasscode) {
+                if (unlocked) {
+                    profileImg.src = profileImg.dataset.defaultSrc;
+                    profileImg.alt = 'CHENG 的优美肖像照片';
+                    profileImg.dataset.unlocked = 'false';
+                    profileImg.classList.remove('revealed');
+                    tagline.textContent = tagline?.dataset.defaultText || tagline.textContent;
+                    updateHint('密语回收，程拒绝了你。', 'success');
+                    trigger.textContent = '献上密语';
+                    secretInput.value = '';
+                    renderRules(); // 恢复默认
+                    return;
+                }
+
+                profileImg.src = profileImg.dataset.secretSrc;
+                profileImg.alt = 'CHENG 的缤纷进化形象';
+                profileImg.dataset.unlocked = 'true';
+                profileImg.classList.add('revealed');
+                tagline.textContent = 'Certified confidant · 宇宙密友';
+                updateHint('程认可你的密语，显现身姿！', 'success');
+                body.classList.add('celebrate');
+                setTimeout(() => body.classList.remove('celebrate'), 1600);
+                launchPetalShower();
+                trigger.textContent = '收回密语';
+                secretInput.value = '';
+                renderRules(masteryRules); // 切到进阶规则
+                return;
+            }
+
+            profileImg.classList.add('shake');
+            setTimeout(() => profileImg.classList.remove('shake'), 500);
+            const randomNote = wrongNotes[Math.floor(Math.random() * wrongNotes.length)];
+            updateHint(randomNote, 'failure');
+            secretInput.select();
+        });
+
+        // const renderRules = (items = null) => {
+        //     if (!rulesList) return;
+        //     if (!items) {
+        //         rulesList.innerHTML = defaultRulesMarkup;
+        //         return;
+        //     }
+        //     rulesList.innerHTML = items
+        //         .map((text) => `<li><strong>${text}</strong></li>`)
+        //         .join('');
+        // };
+    </script>
+</body>
+</html>

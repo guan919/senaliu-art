@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>CHENG · 2025 Birthday Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --tiffany-blue: #0abab5;
+      --deep-blue: #0d2c40;
+      --soft-cream: #f6fffc;
+      --accent: #ffb3b8;
+    }
+    *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(1.5rem,4vw,3rem);
+      font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--deep-blue);
+      background:
+        radial-gradient(circle at 10% 20%, rgba(10,186,181,.35), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(255,179,184,.3), transparent 50%),
+        linear-gradient(160deg, #eaffff 0%, #b4f7f1 100%);
+    }
+    main {
+      width: min(1080px, 100%);
+      background: rgba(246,255,252,.9);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(13,44,64,.18);
+      padding: clamp(1.8rem, 4vw, 3.6rem);
+      display: grid;
+      gap: clamp(1.8rem, 3vw, 2.8rem);
+    }
+    header {
+      text-align: center;
+      display: grid;
+      gap: .8rem;
+    }
+    .eyebrow {
+      letter-spacing: .5em;
+      text-transform: uppercase;
+      font-size: .85rem;
+      color: rgba(13,44,64,.65);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      letter-spacing: .06em;
+    }
+    .hero-note {
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      text-transform: uppercase;
+      letter-spacing: .4em;
+      color: var(--tiffany-blue);
+      font-weight: 600;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.2rem,2vw,1.8rem);
+    }
+    @media (max-width: 960px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 520px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      position: relative; /* 让右上角按钮可定位 */
+      background: linear-gradient(145deg, rgba(10,186,181,.12), rgba(255,255,255,.9));
+      border-radius: 22px;
+      border: 1px solid rgba(13,44,64,.08);
+      box-shadow: 0 15px 35px rgba(13,44,64,.12);
+      overflow: hidden;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .card a {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      height: 100%;
+    }
+    .thumb {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      object-fit: cover;
+    }
+    .card figcaption {
+      padding: 1.1rem 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+    }
+    .card-meta {
+      font-size: .9rem;
+      color: rgba(13,44,64,.65);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .card-meta--verse {
+      display: grid;
+      gap: .3rem;
+      letter-spacing: .05em;
+      text-transform: none;
+      font-size: .95rem;
+      line-height: 1.4;
+    }
+    .card-meta--verse em,
+    .card-meta--verse strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--tiffany-blue);
+    }
+    .card-meta--verse strong {
+      color: var(--deep-blue);
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 22px 45px rgba(13,44,64,.18); }
+
+    .qr-btn {
+      margin-top: .6rem;
+      align-self: flex-start;
+      border: 1px solid rgba(13,44,64,.2);
+      background: #fff;
+      color: var(--deep-blue);
+      padding: .4rem .8rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .qr-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(13,44,64,.15); }
+
+    /* 用于无障碍隐藏文本 */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* 右上角 QR 图标按钮（替代“二维码”文字按钮） */
+    .qr-trigger {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(13,44,64,.18);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(13,44,64,.16);
+      transition: transform .2s ease, opacity .2s ease, box-shadow .2s ease;
+      opacity: 0;           /* 默认隐藏（桌面端更干净） */
+      pointer-events: none; /* 隐藏时不可点 */
+    }
+    .qr-trigger:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(13,44,64,.2); }
+    .qr-trigger:active { transform: translateY(0); }
+    .qr-trigger svg { width: 20px; height: 20px; fill: rgba(13,44,64,.72); }
+
+    /* hover / focus-within 时出现 */
+    .card:hover .qr-trigger,
+    .card:focus-within .qr-trigger {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* 移动端/触摸屏：没有 hover，按钮常显更合理 */
+    @media (hover: none) and (pointer: coarse) {
+      .qr-trigger { opacity: 1; pointer-events: auto; }
+    }
+
+    /* 触摸设备：按钮常显（你现在已有，保留） */
+    @media (hover: none) and (pointer: coarse) {
+      .qr-trigger { opacity: 1; pointer-events: auto; }
+    }
+
+    /* 兜底：小屏直接常显，避免某些设备媒体查询不命中 */
+    @media (max-width: 960px) {
+      .qr-trigger { opacity: 1; pointer-events: auto; }
+    }
+
+    /* 移动端更好点：增大热区/减少延迟感 */
+    .qr-trigger {
+      touch-action: manipulation;
+    }
+
+    dialog#qr-modal {
+      border: none;
+      border-radius: 18px;
+      padding: 1.2rem 1.4rem 1.4rem;
+      width: min(340px, 92vw);
+      box-shadow: 0 25px 60px rgba(13,44,64,.25);
+
+      margin: auto; /* 关键：修复被全局 margin reset 导致的左上角问题 */
+    }
+    dialog#qr-modal::backdrop {
+      background: rgba(13,44,64,.45);
+    }
+    .qr-modal__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: .8rem;
+    }
+    .qr-modal__title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    .qr-modal__close {
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      color: rgba(13,44,64,.6);
+    }
+    .qr-modal__img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(13,44,64,.08);
+    }
+
+    footer {
+      text-align: center;
+      font-size: .9rem;
+      color: rgba(13,44,64,.62);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="eyebrow">birthday</span>
+      <h1>CHENG · Music Showcase</h1>
+      <p class="hero-note">Happy Birthday</p>
+      <p>庆祝最闪耀的日子，献上 4 首灵感作品。</p>
+    </header>
+
+    <section class="gallery" aria-label="作品集">
+      <figure class="card" data-qr="images/birthday/qr/qr-1.png">
+        <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=ThXWpZiyZtJw" target="_blank" rel="noopener">
+          <img class="thumb" src="images/birthday/1.jpg" alt="序章 1129" />
+          <figcaption>
+            <span class="card-title">序章 1129</span>
+            <span class="card-meta card-meta--verse">
+              <span>11月29日，平凡亦伟大</span>
+              <span>麦哲伦披风破浪太平洋</span>
+              <span>伯德驾机探索南极冰荒</span>
+              <span>刘易斯构筑纳尼亚传奇</span>
+              <span>爱迪生制留声机存岁月</span>
+              <strong>这一天，仅是序幕</strong>
+            </span>
+          </figcaption>
+        </a>
+
+        <button class="qr-trigger" type="button" aria-label="显示二维码（序章 1129）">
+          <span class="sr-only">二维码</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 2h2v2h-2v-2zm2 0h2v2h-2v-2zm2 0h2v4h-2v-4zm-6 2h4v2h-4v-2z"/>
+          </svg>
+        </button>
+      </figure>
+
+      <figure class="card" data-qr="images/birthday/qr/qr-2.png">
+        <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=GmasoMiyZ8cv" target="_blank" rel="noopener">
+          <img class="thumb" src="images/birthday/2.jpg" alt="璀璨女士" />
+          <figcaption>
+            <span class="card-title">璀璨女士</span>
+            <span class="card-meta card-meta--verse">
+              <span>这位女士, 气场难掩</span>
+              <span>这位女士, 从不放弃</span>
+              <span>这位女士, 追求完美</span>
+              <span>这位女士, 披星戴月</span>
+              <span>这位女士, 光芒万丈</span>
+              <strong>你好，璀璨女士</strong>
+            </span>
+          </figcaption>
+        </a>
+
+        <button class="qr-trigger" type="button" aria-label="显示二维码（璀璨女士）">
+          <span class="sr-only">二维码</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 2h2v2h-2v-2zm2 0h2v2h-2v-2zm2 0h2v4h-2v-4zm-6 2h4v2h-4v-2z"/>
+          </svg>
+        </button>
+      </figure>
+
+      <figure class="card" data-qr="images/birthday/qr/qr-3.png">
+        <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=o7tXsHiyZRkN" target="_blank" rel="noopener">
+          <img class="thumb" src="images/birthday/3.png" alt="Oh! Miss Witch" />
+          <figcaption>
+            <span class="card-title">Oh! Miss Witch</span>
+            <span class="card-meta card-meta--verse">
+              <span>高跟鞋起码 10CM</span>
+              <span>气场最矮两米八</span>
+              <span>拿起魔杖却是小魔女</span>
+              <span>口念奇怪的魔咒</span>
+              <span>天地都听她的话</span>
+              <strong>听小魔女的狂想曲</strong>
+            </span>
+          </figcaption>
+        </a>
+
+        <button class="qr-trigger" type="button" aria-label="显示二维码（Oh! Miss Witch）">
+          <span class="sr-only">二维码</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 2h2v2h-2v-2zm2 0h2v2h-2v-2zm2 0h2v4h-2v-4zm-6 2h4v2h-4v-2z"/>
+          </svg>
+        </button>
+      </figure>
+
+      <figure class="card" data-qr="images/birthday/qr/qr-4.png">
+        <a href="https://c6.y.qq.com/base/fcgi-bin/u?__=cEJpUqiyZrPJ" target="_blank" rel="noopener">
+          <img class="thumb" src="images/birthday/4.jpg" alt="Happy Birthday" />
+          <figcaption>
+            <span class="card-title">Happy Birthday</span>
+            <span class="card-meta card-meta--verse">
+              <span>繁星在闪亮</span>
+              <span>天空在歌唱</span>
+              <span>梦想乘风远航</span>
+              <span>幸福伴随身旁</span>
+              <span>云雀自在天海</span>
+              <strong>Happy Birthday To You</strong>
+            </span>
+          </figcaption>
+        </a>
+
+        <button class="qr-trigger" type="button" aria-label="显示二维码（Happy Birthday）">
+          <span class="sr-only">二维码</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm10-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 2h2v2h-2v-2zm2 0h2v2h-2v-2zm2 0h2v4h-2v-4zm-6 2h4v2h-4v-2z"/>
+          </svg>
+        </button>
+      </figure>
+    </section>
+
+    <dialog id="qr-modal" aria-labelledby="qr-title">
+      <div class="qr-modal__header">
+        <span class="qr-modal__title" id="qr-title">长按扫码</span>
+        <button class="qr-modal__close" type="button" aria-label="关闭">×</button>
+      </div>
+      <img class="qr-modal__img" id="qr-image" src="" alt="二维码" />
+    </dialog>
+
+    <footer>© 2025 CHENG · Happy Birthday · <a href="birthday-2026.html">2026 生日贺卡</a></footer>
+  </main>
+  <script>
+    const modal = document.getElementById('qr-modal');
+    const qrImage = document.getElementById('qr-image');
+    const closeBtn = modal.querySelector('.qr-modal__close');
+
+    // 事件委托：更稳（未来你再加卡片不需要再绑一次）
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.qr-trigger');
+      if (!btn) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      const card = btn.closest('.card');
+      const qr = card?.dataset.qr;
+      if (!qr) return;
+
+      qrImage.src = qr;
+      modal.showModal();
+    });
+
+    closeBtn.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    const launchBirthdayConfetti = () => {
+      const canvas = document.createElement('canvas');
+      canvas.id = 'confetti-canvas';
+      Object.assign(canvas.style, {
+        position: 'fixed',
+        inset: 0,
+        width: '100vw',
+        height: '100vh',
+        pointerEvents: 'none',
+        zIndex: 999
+      });
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      const particles = Array.from({ length: 220 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: -20,
+        size: 6 + Math.random() * 8,
+        speedY: 2 + Math.random() * 4,
+        speedX: (Math.random() - 0.5) * 2,
+        color: ['#0abab5', '#ffb3b8', '#ffd166', '#ffffff'][Math.floor(Math.random() * 4)],
+        rotation: Math.random() * 360
+      }));
+
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      let frame = 0;
+      const animate = () => {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          p.rotation += 4;
+          if (p.y > canvas.height + 20) p.y = -20;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        if (frame < 360) {
+          requestAnimationFrame(animate);
+        } else {
+          canvas.remove();
+          window.removeEventListener('resize', resize);
+        }
+      };
+      animate();
+    };
+
+    if (!sessionStorage.getItem('birthdayConfettiShown')) {
+      launchBirthdayConfetti();
+      sessionStorage.setItem('birthdayConfettiShown', '1');
+    }
+  </script>
+</body>
+</html>

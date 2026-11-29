@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="2026 年 11 月 29 日的生日蛋糕和蜡烛。">
+  <meta name="theme-color" content="#09262a">
+  <title>CHENG · 2026 生日</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #09262a;
+      --cream: #fff5df;
+      --mint: #a2e4d7;
+      --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--cream);
+      font: 1rem/1.5 var(--sans);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 4px;
+    }
+
+    .stage {
+      --stage-height: max(100vh, 16rem);
+      --gutter: clamp(1.125rem, 4.25vw, 4.5rem);
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: flex-start;
+      min-height: var(--stage-height);
+      padding: 1.25rem var(--gutter) 0;
+      padding-top: max(1.25rem, env(safe-area-inset-top));
+      padding-right: max(var(--gutter), env(safe-area-inset-right));
+      padding-left: max(var(--gutter), env(safe-area-inset-left));
+    }
+
+    @supports (height: 100dvh) {
+      .stage { --stage-height: max(100dvh, 16rem); }
+    }
+
+    .scene {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      container-type: size;
+    }
+
+    .scene::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(180deg, #04131375, transparent 18% 63%, #041313d9);
+      pointer-events: none;
+    }
+
+    .cake {
+      /* Keep the wick and flame in the photograph's coordinate space as it crops. */
+      --wick-x: 50%;
+      --wick-y: 19.8%;
+      position: absolute;
+      top: 14%;
+      left: 50%;
+      width: max(100vw, calc(var(--stage-height) * 4 / 3));
+      width: max(100cqw, calc(100cqh * 4 / 3));
+      margin: 0;
+      transform: translate(-50%, -14%);
+    }
+
+    .cake img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: filter .72s ease;
+    }
+
+    .stage.is-out .cake img { filter: brightness(.68) saturate(.86); }
+
+    .flame {
+      position: absolute;
+      top: var(--wick-y);
+      left: var(--wick-x);
+      width: 1.55%;
+      aspect-ratio: 1 / 2.6;
+      transform: translate(-50%, -98%);
+      transform-origin: bottom center;
+      animation: flicker 1.3s ease-in-out 3 alternate;
+      transition: opacity .18s ease;
+    }
+
+    .flame-light {
+      position: absolute;
+      inset: 0;
+      transform-origin: bottom center;
+      border-radius: 74% 28% 50% 47% / 76% 68% 36% 28%;
+      background: radial-gradient(ellipse at 55% 65%, #fff7d4, transparent 62%),
+                  linear-gradient(170deg, #fff6cf 26%, #ffe3a2 58%, #f7a44d 88%, #629bd1);
+      box-shadow: 0 0 .85rem .25rem #ffcc7780, 0 0 3rem .8rem #e1a94966;
+    }
+
+    .stage.is-out .flame { opacity: 0; }
+
+    @keyframes flicker {
+      from { transform: translate(-50%, -98%) rotate(-4deg) scaleY(.94); }
+      to { transform: translate(-50%, -98%) rotate(5deg) scaleY(1.06); }
+    }
+
+    .smoke {
+      position: absolute;
+      top: var(--wick-y);
+      left: var(--wick-x);
+      width: 4.5%;
+      aspect-ratio: 1 / 2;
+      transform-origin: bottom center;
+      background: radial-gradient(ellipse at 45% 70%, #c6d8d2aa, transparent 59%);
+      filter: blur(3px);
+      opacity: 0;
+    }
+
+    .stage.is-out .smoke { animation: curl 1.55s ease-out both; }
+
+    @keyframes curl {
+      from { transform: translate(-50%, -78%) scale(.22, .4); opacity: 0; }
+      24% { opacity: .68; }
+      to { transform: translate(-20%, -138%) rotate(28deg) scale(1.2, 1.6); opacity: 0; }
+    }
+
+    .home-link {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      text-decoration: none;
+      gap: .55rem;
+      padding: .5rem .95rem;
+      border: 1px solid #fff5df55;
+      background: #04131399;
+      color: var(--cream);
+      font: 600 .875rem Georgia, serif;
+      letter-spacing: .13em;
+    }
+
+    .home-link span { color: var(--mint); }
+    .home-link:hover { background: #041313d9; }
+
+    .wish-surface {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      appearance: none;
+      background: transparent;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
+
+    .wish-surface:focus-visible { outline-offset: -.375rem; }
+
+    .sparks {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .spark {
+      position: absolute;
+      left: var(--origin-x);
+      top: var(--origin-y);
+      width: var(--size);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 .45rem currentColor;
+      opacity: 0;
+      animation: scatter var(--duration) cubic-bezier(.17, .65, .22, 1) var(--delay) both;
+    }
+
+    .spark:nth-child(6n) {
+      width: calc(var(--size) * 1.65);
+      border-radius: 0;
+      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    }
+
+    @keyframes scatter {
+      from { transform: translate(0, 0) scale(.2); opacity: 0; }
+      12% { opacity: 1; }
+      65% {
+        transform: translate(calc(var(--x) * .84), calc(var(--y) * .84)) scale(.95);
+        opacity: .9;
+      }
+      to { transform: translate(var(--x), var(--y)) scale(.28); opacity: 0; }
+    }
+
+    .birthday-greeting {
+      position: absolute;
+      top: clamp(4.5rem, 11.5%, 9rem);
+      inset-inline: var(--gutter);
+      width: max-content;
+      max-width: calc(100% - 2 * var(--gutter));
+      margin: 0 auto;
+      color: #fff0c5;
+      font: italic 400 clamp(2rem, min(10.8vw, 10vh), 6.25rem)/1 Georgia, serif;
+      letter-spacing: -.035em;
+      text-align: center;
+      text-shadow: 0 .15rem 1.15rem #081b1c, 0 0 2.2rem #ffbf6d6c;
+      pointer-events: none;
+      animation: reveal-greeting .64s ease-out .26s both;
+    }
+
+    .birthday-greeting::before, .birthday-greeting::after {
+      position: absolute;
+      width: .16em;
+      aspect-ratio: 1;
+      content: "";
+      background: #ffe2a2;
+      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    }
+
+    .birthday-greeting::before { left: -.25em; top: .05em; }
+    .birthday-greeting::after { right: -.26em; bottom: .02em; }
+
+    @keyframes reveal-greeting {
+      from { transform: translateY(.45rem) scale(.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cake img, .flame { transition: none; }
+      .flame, .stage.is-out .smoke, .spark, .birthday-greeting { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="birthday-stage" aria-label="2026 生日蛋糕">
+    <div class="scene">
+      <figure class="cake" id="birthday-cake">
+        <img src="images/birthday/2026-cake.jpg" width="1448" height="1086" alt="蒂芙尼蓝缎面上的奶油生日蛋糕，立着一支细金色蜡烛。" fetchpriority="high">
+        <span class="flame" id="candle-flame" aria-hidden="true"><span class="flame-light"></span></span>
+        <span class="smoke" aria-hidden="true"></span>
+      </figure>
+    </div>
+
+    <a class="home-link" href="home.html" aria-label="返回 CHENG 原首页">
+      <span aria-hidden="true">✦</span> CHENG
+    </a>
+    <div class="sparks" id="birthday-sparks" aria-hidden="true"></div>
+    <h1 class="birthday-greeting" id="birthday-greeting" lang="en" hidden>Happy Birthday</h1>
+    <button class="wish-surface" id="wish-surface" type="button" aria-label="轻点画面吹蜡烛" aria-controls="birthday-cake birthday-greeting" hidden></button>
+    <p class="sr-only" id="wish-status" role="status"></p>
+  </main>
+  <script>
+    const stage = document.getElementById('birthday-stage');
+    const flame = document.getElementById('candle-flame');
+    const flameLight = flame.firstElementChild;
+    const sparks = document.getElementById('birthday-sparks');
+    const greeting = document.getElementById('birthday-greeting');
+    const surface = document.getElementById('wish-surface');
+    const wishStatus = document.getElementById('wish-status');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const tapsToExtinguish = 4;
+    let taps = 0;
+    let gust;
+
+    function swayFlame(strength) {
+      flameLight.style.opacity = 1 - .08 * strength;
+      if (reduceMotion.matches) return;
+
+      const startingTransform = getComputedStyle(flameLight).transform;
+      const angle = 5 + strength * 10;
+      gust?.cancel();
+      gust = flameLight.animate([
+        { transform: startingTransform },
+        { transform: `rotate(${angle}deg) scaleY(${1 - .17 * strength})`, offset: .24 },
+        { transform: `rotate(${-angle / 2}deg) scaleY(1.05)`, offset: .54 },
+        { transform: `rotate(${angle / 5}deg)`, offset: .78 },
+        { transform: 'none' },
+      ], { duration: 430 + strength * 120, easing: 'ease-out' });
+    }
+
+    function scatterSparks() {
+      const field = sparks.getBoundingClientRect();
+      const wick = flame.getBoundingClientRect();
+      const radius = Math.min(field.width * .47, field.height * .47);
+      const colors = ['#ffda91', '#ffebbb', '#fff5d9', '#a5e4d7'];
+      const particles = document.createDocumentFragment();
+
+      sparks.style.setProperty('--origin-x', `${wick.left + wick.width / 2 - field.left}px`);
+      sparks.style.setProperty('--origin-y', `${wick.bottom - field.top}px`);
+
+      for (let index = 0; index < 56; index += 1) {
+        const spark = document.createElement('span');
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = radius * (.24 + .76 * Math.sqrt(Math.random()));
+
+        spark.className = 'spark';
+        spark.style.color = colors[index % colors.length];
+        spark.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+        spark.style.setProperty('--y', `${Math.sin(angle) * distance * .75}px`);
+        spark.style.setProperty('--size', `${2.5 + Math.random() * 6}px`);
+        spark.style.setProperty('--duration', `${1350 + Math.random() * 950}ms`);
+        spark.style.setProperty('--delay', `${Math.random() * 340}ms`);
+        particles.appendChild(spark);
+      }
+
+      sparks.replaceChildren(particles);
+    }
+
+    function celebrateBirthday() {
+      stage.classList.add('is-out');
+      greeting.hidden = false;
+      wishStatus.textContent = '蜡烛熄灭了。生日快乐！';
+      surface.setAttribute('aria-disabled', 'true');
+
+      const playMotion = !reduceMotion.matches;
+      if (playMotion) scatterSparks();
+      setTimeout(() => {
+        sparks.replaceChildren();
+        surface.setAttribute('aria-label', '轻点画面再点亮蜡烛');
+        surface.removeAttribute('aria-disabled');
+      }, playMotion ? 2750 : 850);
+    }
+
+    surface.addEventListener('click', () => {
+      if (surface.getAttribute('aria-disabled') === 'true') return;
+
+      if (taps === tapsToExtinguish) {
+        taps = 0;
+        stage.classList.remove('is-out');
+        greeting.hidden = true;
+        flameLight.style.opacity = '';
+        surface.setAttribute('aria-label', '轻点画面吹蜡烛');
+        wishStatus.textContent = '蜡烛已点亮。';
+        return;
+      }
+
+      taps += 1;
+      if (taps === tapsToExtinguish) {
+        celebrateBirthday();
+        return;
+      }
+
+      swayFlame(taps);
+      wishStatus.textContent = `已吹第 ${taps} 次。`;
+    });
+
+    surface.hidden = false;
+  </script>
+</body>
+</html>
