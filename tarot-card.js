@@ -24,3 +24,31 @@ function bindTarotTilt(layout) {
 }
 
 document.querySelectorAll('.tarot-layout').forEach(bindTarotTilt);
+
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+  const trigger = event.target.closest?.('a.download-poster');
+  if (!trigger || !window.HTMLDialogElement?.prototype.showModal) return;
+
+  const template = trigger.closest('.tarot-layout').querySelector('.poster-preview-template');
+  if (!template) return;
+
+  const preview = template.content.firstElementChild.cloneNode(true);
+  const image = preview.querySelector('img');
+  const status = preview.querySelector('.poster-preview-status');
+  image.addEventListener('load', () => {
+    status.hidden = true;
+    image.hidden = false;
+  });
+  image.addEventListener('error', () => {
+    status.textContent = '暂时打不开收藏图。可以点「保存图片」重试。';
+  });
+  preview.querySelector('[download]').href = trigger.href;
+  preview.addEventListener('close', () => preview.remove(), { once: true });
+
+  document.body.append(preview);
+  preview.showModal();
+  image.src = trigger.href;
+  event.preventDefault();
+});

@@ -79,7 +79,7 @@
             </div>
           </div>
         </div>
-        <a class="download-poster" href="images/tarot/queen-of-wands-poster.png" download="权杖皇后.png" aria-label="收藏这张牌，保存图片" title="保存塔罗牌图片">收藏这张牌</a>
+        <a class="download-poster" href="images/tarot/queen-of-wands-poster.png" aria-haspopup="dialog">收藏这张牌</a>
       </div>
       <section class="card-copy" aria-labelledby="card-title">
         <h1 id="card-title">权杖皇后</h1>
@@ -102,6 +102,17 @@
           </div>
         </dl>
       </section>
+      <template class="poster-preview-template">
+        <dialog class="poster-preview" aria-label="权杖皇后收藏图">
+          <form class="poster-preview-actions" method="dialog">
+            <p>长按图片可保存</p>
+            <a download="权杖皇后.png">保存图片</a>
+            <button type="submit" aria-label="关闭收藏图" autofocus>×</button>
+          </form>
+          <p class="poster-preview-status" role="status">正在打开收藏图…</p>
+          <img width="1080" height="1920" alt="带有人像、鎏金牌框和四条特点的权杖皇后收藏图" hidden>
+        </dialog>
+      </template>
     </div>
   </main>
   <script src="tarot-card.js"></script>
